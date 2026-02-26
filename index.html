@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receiptify - Your Top 5 Wrapped in a Receipt</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧾 Receiptify</h1>
+            <p>Your top items, wrapped in a receipt</p>
+        </header>
+
+        <div class="template-selector">
+            <h3>Choose a Template:</h3>
+            <div class="templates">
+                <button class="template-btn active" data-template="music">🎵 Music</button>
+                <button class="template-btn" data-template="movies">🎬 Movies</button>
+                <button class="template-btn" data-template="books">📚 Books</button>
+                <button class="template-btn" data-template="food">🍔 Food</button>
+                <button class="template-btn" data-template="games">🎮 Games</button>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <h3>Enter Your Top 5 <span id="category-label">Songs</span>:</h3>
+            <div class="inputs">
+                <div class="input-group">
+                    <span class="rank">1.</span>
+                    <input type="text" id="item1" placeholder="Enter item name" class="item-input">
+                    <input type="text" id="artist1" placeholder="Artist/Director/Author" class="artist-input">
+                </div>
+                <div class="input-group">
+                    <span class="rank">2.</span>
+                    <input type="text" id="item2" placeholder="Enter item name" class="item-input">
+                    <input type="text" id="artist2" placeholder="Artist/Director/Author" class="artist-input">
+                </div>
+                <div class="input-group">
+                    <span class="rank">3.</span>
+                    <input type="text" id="item3" placeholder="Enter item name" class="item-input">
+                    <input type="text" id="artist3" placeholder="Artist/Director/Author" class="artist-input">
+                </div>
+                <div class="input-group">
+                    <span class="rank">4.</span>
+                    <input type="text" id="item4" placeholder="Enter item name" class="item-input">
+                    <input type="text" id="artist4" placeholder="Artist/Director/Author" class="artist-input">
+                </div>
+                <div class="input-group">
+                    <span class="rank">5.</span>
+                    <input type="text" id="item5" placeholder="Enter item name" class="item-input">
+                    <input type="text" id="artist5" placeholder="Artist/Director/Author" class="artist-input">
+                </div>
+            </div>
+            
+            <div class="options">
+                <div class="option-group">
+                    <label for="store-name">Store Name:</label>
+                    <input type="text" id="store-name" value="RECEIPTIFY">
+                </div>
+                <div class="option-group">
+                    <label for="username">Your Name:</label>
+                    <input type="text" id="username" placeholder="Optional">
+                </div>
+            </div>
+
+            <button id="generate-btn" class="generate-btn">🧾 Generate Receipt</button>
+        </div>
+
+        <div class="receipt-section">
+            <div id="receipt" class="receipt">
+                <div class="receipt-header">
+                    <div class="receipt-store" id="receipt-store">RECEIPTIFY</div>
+                    <div class="receipt-address">123 WRAPPED STREET</div>
+                    <div class="receipt-address">MUSIC CITY, MC 90210</div>
+                    <div class="receipt-phone">TEL: (555) TOP-TRACKS</div>
+                </div>
+                
+                <div class="receipt-divider">********************************</div>
+                
+                <div class="receipt-info">
+                    <div class="receipt-date" id="receipt-date"></div>
+                    <div class="receipt-time" id="receipt-time"></div>
+                    <div class="receipt-order">ORDER #: <span id="order-num"></span></div>
+                    <div class="receipt-cashier">CASHIER: <span id="cashier-name">YOU</span></div>
+                </div>
+                
+                <div class="receipt-divider">--------------------------------</div>
+                
+                <div class="receipt-items-header">
+                    <span class="col-item">ITEM</span>
+                    <span class="col-price">PRICE</span>
+                </div>
+                
+                <div class="receipt-items" id="receipt-items">
+                    <!-- Items will be inserted here -->
+                </div>
+                
+                <div class="receipt-divider">--------------------------------</div>
+                
+                <div class="receipt-totals">
+                    <div class="total-line">
+                        <span>SUBTOTAL</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="total-line">
+                        <span>TAX</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="total-line grand-total">
+                        <span>TOTAL</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                </div>
+                
+                <div class="receipt-divider">********************************</div>
+                
+                <div class="receipt-footer">
+                    <div class="thank-you">THANK YOU FOR LISTENING!</div>
+                    <div class="barcode">
+                        <svg viewBox="0 0 200 50" class="barcode-svg">
+                            <rect x="10" y="5" width="3" height="40" fill="#000"/>
+                            <rect x="15" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="18" y="5" width="4" height="40" fill="#000"/>
+                            <rect x="24" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="28" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="31" y="5" width="3" height="40" fill="#000"/>
+                            <rect x="36" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="40" y="5" width="4" height="40" fill="#000"/>
+                            <rect x="46" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="49" y="5" width="3" height="40" fill="#000"/>
+                            <rect x="54" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="58" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="61" y="5" width="4" height="40" fill="#000"/>
+                            <rect x="67" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="71" y="5" width="3" height="40" fill="#000"/>
+                            <rect x="76" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="79" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="83" y="5" width="4" height="40" fill="#000"/>
+                            <rect x="89" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="92" y="5" width="3" height="40" fill="#000"/>
+                            <rect x="97" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="101" y="5" width="4" height="40" fill="#000"/>
+                            <rect x="107" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="110" y="5" width="3" height="40" fill="#000"/>
+                            <rect x="115" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="119" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="122" y="5" width="4" height="40" fill="#000"/>
+                            <rect x="128" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="132" y="5" width="3" height="40" fill="#000"/>
+                            <rect x="137" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="140" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="144" y="5" width="4" height="40" fill="#000"/>
+                            <rect x="150" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="153" y="5" width="3" height="40" fill="#000"/>
+                            <rect x="158" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="162" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="165" y="5" width="4" height="40" fill="#000"/>
+                            <rect x="171" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="175" y="5" width="3" height="40" fill="#000"/>
+                            <rect x="180" y="5" width="1" height="40" fill="#000"/>
+                            <rect x="183" y="5" width="2" height="40" fill="#000"/>
+                            <rect x="187" y="5" width="4" height="40" fill="#000"/>
+                        </svg>
+                    </div>
+                    <div class="barcode-text" id="barcode-text">TOP5-2024</div>
+                    <div class="social">receiptify.app</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="download-btn" class="action-btn download-btn" disabled>📥 Download Image</button>
+            <button id="share-btn" class="action-btn share-btn" disabled>📤 Share</button>
+            <button id="new-btn" class="action-btn new-btn">🔄 Create New</button>
+        </div>
+
+        <footer>
+            <p>Made with ♥ | Not affiliated with Spotify</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
